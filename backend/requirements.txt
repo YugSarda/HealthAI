@@ -1,0 +1,44 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+python-dotenv
+
+langchain
+langgraph
+langchain-community
+langchain-core
+langchain-ollama
+langchain-text-splitters
+
+chromadb
+sentence-transformers
+
+neo4j
+
+easyocr
+opencv-python
+pillow
+pymupdf
+
+networkx
+
+numpy
+pandas
+
+streamlit
+matplotlib
+
+tiktoken
+
+# Multimodal AI
+google-generativeai
+
+# Reranker
+cross-encoder
+
+# Medical spellcheck
+symspellpy
+
+# Redis cache for patient memory
+redis

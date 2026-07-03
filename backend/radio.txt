@@ -1,0 +1,17 @@
+Patient Name: Emily Davis
+Age: 45
+Date: 2026-05-20
+
+Radiology Report:
+MRI Brain Scan
+
+Findings:
+Small ischemic changes observed in frontal lobe.
+No evidence of acute hemorrhage.
+Mild chronic microvascular changes.
+
+Impression:
+Possible early chronic ischemic disease.
+
+Recommendations:
+Neurology consultation recommended.

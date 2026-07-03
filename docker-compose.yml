@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5-community
+    container_name: healthdoc_neo4j
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    environment:
+      - NEO4J_AUTH=neo4j/rp9bb9xukc
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "rp9bb9xukc", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: healthdoc_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthdoc_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USERNAME=neo4j
+      - NEO4J_PASSWORD=rp9bb9xukc
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_MODEL=mistral
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY:-}
+      - LANGCHAIN_PROJECT=healthdoc-ai
+      - LANGCHAIN_TRACING_V2=true
+    volumes:
+      - ./backend:/app
+      - chroma_data:/app/chroma_store
+      - uploads:/app/uploads
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    image: python:3.11-slim
+    container_name: healthdoc_frontend
+    ports:
+      - "8501:8501"
+    working_dir: /app
+    command: >
+      sh -c "pip install streamlit requests pillow && 
+             streamlit run app.py --server.port=8501 --server.address=0.0.0.0"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  ollama_data:
+  chroma_data:
+  uploads:

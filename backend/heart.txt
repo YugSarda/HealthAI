@@ -1,0 +1,20 @@
+Patient Name: Sarah Williams
+Age: 63
+Date: 2026-05-20
+
+Diagnosis:
+Coronary Artery Disease
+Hyperlipidemia
+
+Medications:
+Atorvastatin 20mg
+Warfarin 5mg
+Aspirin 75mg
+
+Lab Tests:
+LDL Cholesterol: 180 mg/dL
+HDL Cholesterol: 42 mg/dL
+
+Doctor Notes:
+Patient has elevated LDL levels.
+Monitor INR levels weekly.

@@ -1,0 +1,17 @@
+Patient Name:Sam temple
+Age: 20
+Date: 2026-05-20
+
+Medical History:
+viral fever 
+dengue
+
+Current Medications:
+paracetamol
+dolo 650
+vickaction 500
+
+Recent Lab Results:
+BNP: 700 pg/mL
+Blood Pressure: 120/100
+Glucose: 220 mg/dL

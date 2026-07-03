@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+*.env.local
+
+# Database files
+*.db
+chroma_store/
+patient_memory.db
+
+# Uploads & temp
+uploads/
+temp_images/
+temp_page.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Logs
+*.log
+
+# Chat history
+chat_history.json
+
+# Test artifacts
+test_*.png
